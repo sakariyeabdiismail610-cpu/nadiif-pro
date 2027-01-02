@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import {
   Menu,
@@ -139,6 +139,7 @@ const galleryItems = [
 ];
 
 export default function HomePage() {
+  const [today, setToday] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [bookingStatus, setBookingStatus] = useState<
@@ -154,6 +155,10 @@ export default function HomePage() {
   });
 
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    setToday(new Date().toISOString().split("T")[0]);
+  }, []);
 
   const updateForm = (
     event: React.ChangeEvent<
@@ -860,7 +865,7 @@ Please contact me with more information.
                     name="date"
                     type="date"
                     required
-                    min={new Date().toISOString().split("T")[0]}
+                    min={today}
                     value={formData.date}
                     onChange={updateForm}
                     className="w-full rounded-xl border border-[#183b32]/15 bg-[#f8f8f2] px-4 py-4 outline-none transition focus:border-[#739779]"
@@ -1049,7 +1054,7 @@ Please contact me with more information.
 
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 pt-8 text-center text-xs text-white/40 sm:flex-row sm:text-left">
           <p>
-            © {new Date().getFullYear()} NADIIF PRO. All rights reserved.
+            © 2026 NADIIF PRO. All rights reserved.
           </p>
           <p>Made with care in Hargeisa, Somaliland.</p>
         </div>
